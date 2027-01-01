@@ -1,6 +1,4 @@
-import Calendar from '../../../../calendar'
-
 /**
- * A month by its first three letters, with any lower-case rest of the word.
+ * A month name or its usual abbreviation (`Mar`, `Sept`), as a whole word.
  */
-export const MONTH_NAME = `(?:${Calendar.MONTHS.join('|')})[a-z]*`
+export const MONTH_NAME = String.raw`(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b`

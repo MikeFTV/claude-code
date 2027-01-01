@@ -53,4 +53,54 @@ describe('register', () => {
     expect(drawn).toContain(Fixtures.HOST_ROW)
     expect(drawn).not.toContain('auto chart')
   })
+
+  test('labels that only start like a month stay categories', async ($, on) => {
+    Fixtures.watchedTerminal(on)
+
+    const answer = await $.tool.call({
+      tool: 'mcp__easel__chart',
+      data: [
+        { x: 'Market 1, 2026', y: 2 },
+        { x: 'Market 2, 2026', y: 3 },
+      ],
+      x: 'x',
+      y: ['y'],
+    })
+
+    expect(JSON.stringify(answer.result)).toContain('Market 1, 2026')
+    expect(JSON.stringify(answer.result)).not.toContain('line chart')
+  })
+
+  test('month-like words without a year stay categories', async ($, on) => {
+    Fixtures.watchedTerminal(on)
+
+    const answer = await $.tool.call({
+      tool: 'mcp__easel__chart',
+      data: [
+        { x: 'Market 1', y: 2 },
+        { x: 'Market 2', y: 3 },
+      ],
+      x: 'x',
+      y: ['y'],
+    })
+
+    expect(JSON.stringify(answer.result)).toContain('bar chart')
+    expect(JSON.stringify(answer.result)).toContain('Market 1')
+  })
+
+  test('real month names still make a time chart', async ($, on) => {
+    Fixtures.watchedTerminal(on)
+
+    const answer = await $.tool.call({
+      tool: 'mcp__easel__chart',
+      data: [
+        { x: 'March 1, 2026', y: 2 },
+        { x: 'March 2, 2026', y: 3 },
+      ],
+      x: 'x',
+      y: ['y'],
+    })
+
+    expect(JSON.stringify(answer.result)).toContain('line chart')
+  })
 })
